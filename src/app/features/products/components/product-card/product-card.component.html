@@ -1,0 +1,27 @@
+<article class="card">
+  <a class="card__img" [routerLink]="['/products', product.id]">
+    <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" />
+  </a>
+
+  <div class="card__body">
+    <div class="card__meta">
+      <span class="badge">{{ product.catalog }}</span>
+    </div>
+
+    <a class="card__title" [routerLink]="['/products', product.id]">
+      {{ product.name }}
+    </a>
+
+    <p class="card__desc">
+      {{ product.description }}
+    </p>
+
+    <div class="card__bottom">
+      <div class="price">{{ product.price | currency }}</div>
+
+      <button class="btn" type="button" (click)="addToCart($event)">
+        Add
+      </button>
+    </div>
+  </div>
+</article>

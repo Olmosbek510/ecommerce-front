@@ -1,0 +1,89 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eaeaea;
+  gap: 14px;
+}
+
+.brand {
+  font-weight: 800;
+  text-decoration: none;
+  color: inherit;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    opacity: 0.8;
+    padding: 6px 8px;
+    border-radius: 10px;
+  }
+
+  .active {
+    opacity: 1;
+    font-weight: 650;
+    background: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.user {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid #ededed;
+  border-radius: 999px;
+}
+
+.btn {
+  border: 1px solid #e6e6e6;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn:hover {
+  border-color: #cfcfcf;
+}
+
+.btn.outline {
+  background: transparent;
+}
+
+.activeBtn {
+  border-color: #bdbdbd;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    display: none; // optional: hide nav on small screens
+  }
+  .user {
+    max-width: 140px;
+  }
+}

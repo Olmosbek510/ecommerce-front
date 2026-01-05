@@ -1,0 +1,42 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1 class="title">Products</h1>
+      <p class="subtitle">Find what you need fast — filter by catalog and search.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <span class="search__icon">⌕</span>
+        <input
+          class="search__input"
+          type="text"
+          placeholder="Search products..."
+          [formControl]="search"
+        />
+      </div>
+    </div>
+  </header>
+
+  <ng-container *ngIf="catalogs$ | async as catalogs">
+    <app-catalogs-bar
+      [catalogs]="catalogs"
+      [selectedCatalogId]="(selectedCatalogId$ | async) ?? null"
+      (selectCatalog)="onSelectCatalog($event)"
+    />
+  </ng-container>
+
+
+  <ng-container *ngIf="products$ | async as products">
+    <div class="grid" *ngIf="products.length > 0; else emptyState">
+      <app-product-card *ngFor="let p of products" [product]="p"></app-product-card>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty">
+        <div class="empty__title">No products found</div>
+        <div class="empty__desc">Try changing catalog or search keywords.</div>
+      </div>
+    </ng-template>
+  </ng-container>
+</section>

@@ -1,0 +1,23 @@
+<header class="header">
+  <a routerLink="/products" class="brand">Mini E-commerce</a>
+
+  <nav class="nav">
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/cart" routerLinkActive="active">Cart</a>
+  </nav>
+
+  <div class="right" *ngIf="user$ | async as user; else guest">
+    <span class="user" [title]="user.email">{{ user.email }}</span>
+
+    <a class="btn" routerLink="/cart" routerLinkActive="activeBtn">🛒 Cart</a>
+
+    <button class="btn outline" type="button" (click)="logout()">Logout</button>
+  </div>
+
+  <ng-template #guest>
+    <div class="right">
+      <a class="btn outline" routerLink="/login" routerLinkActive="activeBtn">Login</a>
+      <a class="btn" routerLink="/register" routerLinkActive="activeBtn">Register</a>
+    </div>
+  </ng-template>
+</header>

@@ -1,0 +1,19 @@
+<div class="bar">
+  <button
+    class="chip"
+    [ngClass]="{ active: selectedCatalogId === null }"
+    (click)="onSelect(null)"
+  >
+    All
+  </button>
+
+  <button
+    class="chip"
+    *ngFor="let c of catalogs"
+    [ngClass]="{ active: selectedCatalogId === c.id }"
+    (click)="onSelect(c.id)"
+    [title]="c.description"
+  >
+    {{ c.name }}
+  </button>
+</div>
