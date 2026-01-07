@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
-import { AuthService } from './core/services/auth.service';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -17,24 +17,23 @@ export const routes: Routes = [
 
       {
         path: 'cart',
-        canActivate: [AuthService],
-        loadChildren: () =>
-          import('./features/cart/cart.routes').then((m) => m.CART_ROUTES),
+        canActivate: [authGuard],
+        loadChildren: () => import('./features/cart/cart.routes').then((m) => m.CART_ROUTES),
       },
     ],
   },
 
   {
-  path: 'register',
-  loadComponent: () => import('./features/auth/pages/register/register.page').then(m => m.RegisterPage),
-},
-{
-  path: 'login',
-  loadComponent: () => import('./features/auth/pages/login/login.page').then(m => m.LoginPage),
-},
+    path: 'register',
+    loadComponent: () =>
+      import('./features/auth/pages/register/register.page').then((m) => m.RegisterPage),
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./features/auth/pages/login/login.page').then((m) => m.LoginPage),
+  },
   {
     path: '**',
-    loadComponent: () =>
-      import('./pages/not-found/not-found.page').then((m) => m.NotFoundPage),
+    loadComponent: () => import('./pages/not-found/not-found.page').then((m) => m.NotFoundPage),
   },
 ];

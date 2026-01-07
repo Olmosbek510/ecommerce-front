@@ -1,0 +1,41 @@
+<section class="cart" *ngIf="cart$ | async as cartData">
+  <h1>Your cart</h1>
+
+  <div class="empty" *ngIf="cartData.items.length === 0">
+    Cart is empty.
+  </div>
+
+  <div class="list" *ngIf="cartData.items.length > 0">
+    <div class="item" *ngFor="let it of cartData.items">
+      <img class="img" [src]="it.imageUrl" [alt]="it.name" />
+
+      <div class="info">
+        <div class="name">{{ it.name }}</div>
+        <div class="meta">{{ it.price | currency }} each</div>
+      </div>
+
+      <div class="qty">
+        <button class="qty__btn" type="button" (click)="cart.decrease(it.productId).subscribe()">−</button>
+        <span class="qty__num">{{ it.quantity }}</span>
+        <button class="qty__btn" type="button" (click)="cart.increase(it.productId).subscribe()">+</button>
+      </div>
+
+      <div class="total">{{ it.lineTotal | currency }}</div>
+    </div>
+
+    <div class="summary">
+      <div class="row">
+        <span>Items</span>
+        <b>{{ cartData.totals.totalItems }}</b>
+      </div>
+      <div class="row">
+        <span>Total</span>
+        <b>{{ cartData.totals.totalPrice | currency }}</b>
+      </div>
+
+      <button class="btn danger" type="button" (click)="clear()">
+        Clear cart
+      </button>
+    </div>
+  </div>
+</section>

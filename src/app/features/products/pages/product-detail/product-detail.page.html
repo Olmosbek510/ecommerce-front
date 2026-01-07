@@ -5,7 +5,7 @@
 
   <section class="detail" *ngIf="vm.state === 'loaded'">
     <div class="image">
-      <img [src]="vm.product.imageUrl" [alt]="vm.product.name" />
+      <img [src]="vm.product.imageUrl" [alt]="vm.product.name"/>
     </div>
 
     <div class="info">
@@ -15,7 +15,20 @@
 
       <div class="price-row">
         <div class="price">{{ vm.product.price | currency }}</div>
-        <button class="btn" type="button" (click)="addToCart(vm.product)">Add to cart</button>
+        <ng-container *ngIf="cart.quantity$(vm.product.id) | async as qty; else qtyZero">
+          <div class="qty">
+            <button class="qty__btn" type="button" (click)="cart.decrease(vm.product.id).subscribe()">−</button>
+            <span class="qty__num">{{ qty }}</span>
+            <button class="qty__btn" type="button" (click)="cart.increase(vm.product.id).subscribe()">+</button>
+          </div>
+        </ng-container>
+
+        <ng-template #qtyZero>
+          <button class="btn" type="button" (click)="cart.add(vm.product.id).subscribe()">
+            Add to cart
+          </button>
+        </ng-template>
+
       </div>
     </div>
   </section>

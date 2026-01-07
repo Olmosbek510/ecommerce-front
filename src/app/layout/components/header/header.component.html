@@ -3,13 +3,15 @@
 
   <nav class="nav">
     <a routerLink="/products" routerLinkActive="active">Products</a>
-    <a routerLink="/cart" routerLinkActive="active">Cart</a>
   </nav>
 
   <div class="right" *ngIf="user$ | async as user; else guest">
     <span class="user" [title]="user.email">{{ user.email }}</span>
 
-    <a class="btn" routerLink="/cart" routerLinkActive="activeBtn">🛒 Cart</a>
+    <a class="btn" routerLink="/cart" routerLinkActive="activeBtn">
+      🛒 Cart
+      <span class="badge" *ngIf="cartCount$ | async as c" [class.hide]="c === 0">{{ c }}</span>
+    </a>
 
     <button class="btn outline" type="button" (click)="logout()">Logout</button>
   </div>

@@ -3,6 +3,7 @@ import { AsyncPipe, NgIf } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { AuthService } from '../../../core/services/auth.service';
+import {CartService} from '../../../features/cart/services/cart.service';
 
 @Component({
   selector: 'app-header',
@@ -14,6 +15,8 @@ import { AuthService } from '../../../core/services/auth.service';
 export class HeaderComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly cart = inject(CartService);
+  cartCount$ = this.cart.totalItems$;
 
   user$ = this.auth.user$;
 

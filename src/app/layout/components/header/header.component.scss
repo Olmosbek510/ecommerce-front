@@ -87,3 +87,19 @@
     max-width: 140px;
   }
 }
+
+.badge {
+  margin-left: 6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid #e0e0e0;
+}
+.badge.hide { display: none; }
+

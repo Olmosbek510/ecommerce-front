@@ -23,7 +23,6 @@ export class AuthService {
 
   readonly isAuthenticated$ = this.user$.pipe(map((u) => !!u?.token));
 
-
   get userSnapshot(): AuthUser | null {
     return this.userSubject.value;
   }
@@ -32,16 +31,16 @@ export class AuthService {
     return this.userSubject.value?.token ?? null;
   }
 
-  register(req: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/register`, req).pipe(
-      tap((res) => this.setSession(res))
-    );
+  register(req: RegisterRequest) {
+    return this.http
+      .post<AuthResponse>(`${this.baseUrl}/register`, req)
+      .pipe(tap((res) => this.setSession(res)));
   }
 
-  login(req: AuthRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/login`, req).pipe(
-      tap((res) => this.setSession(res))
-    );
+  login(req: AuthRequest) {
+    return this.http
+      .post<AuthResponse>(`${this.baseUrl}/login`, req)
+      .pipe(tap((res) => this.setSession(res)));
   }
 
   logout(): void {

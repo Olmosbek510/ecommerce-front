@@ -2,23 +2,45 @@
   <h1>Login</h1>
 
   <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+
+    <!-- EMAIL -->
     <label>
       Email
-      <input type="email" formControlName="email" placeholder="you@example.com" />
+      <input type="email" formControlName="email" placeholder="you@example.com"/>
     </label>
-    <small class="err" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+
+    <!-- Email validation -->
+    <small class="err"
+           *ngIf="form.controls.email.touched && form.controls.email.hasError('required')">
+      Email is required.
+    </small>
+    <small class="err"
+           *ngIf="form.controls.email.touched && form.controls.email.hasError('email')">
       Enter a valid email.
     </small>
 
+    <!-- PASSWORD -->
     <label>
       Password
-      <input type="password" formControlName="password" placeholder="••••••••" />
+      <input type="password" formControlName="password" placeholder="••••••••"/>
     </label>
-    <small class="err" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+
+    <!-- Password validation (only show minlength if NOT invalidCredentials) -->
+    <small class="err"
+           *ngIf="form.controls.password.touched && form.controls.password.hasError('required')">
+      Password is required.
+    </small>
+    <small class="err"
+           *ngIf="form.controls.password.touched
+              && form.controls.password.hasError('minlength')
+              && !form.controls.password.hasError('invalidCredentials')">
       Password must be at least 6 chars.
     </small>
 
-    <div class="err box" *ngIf="error">{{ error }}</div>
+    <!-- Form-level auth error (best UX) -->
+    <div class="err box" *ngIf="error || form.hasError('invalidCredentials')">
+      {{ error || 'Wrong email or password.' }}
+    </div>
 
     <button type="submit" [disabled]="loading">
       {{ loading ? 'Logging in...' : 'Login' }}

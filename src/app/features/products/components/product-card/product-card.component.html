@@ -16,12 +16,25 @@
       {{ product.description }}
     </p>
 
-    <div class="card__bottom">
-      <div class="price">{{ product.price | currency }}</div>
+    <p class="price">
+      {{ product.price }}$
+    </p>
 
-      <button class="btn" type="button" (click)="addToCart($event)">
-        Add
+
+    <ng-container *ngIf="cart.quantity$(product.id) | async as qty; else qtyZero">
+      <!-- this block renders ONLY when qty is truthy (1,2,3...) -->
+      <div class="qty">
+        <button class="qty__btn" type="button" (click)="dec($event)">−</button>
+        <span class="qty__num">{{ qty }}</span>
+        <button class="qty__btn" type="button" (click)="inc($event)">+</button>
+      </div>
+    </ng-container>
+
+    <ng-template #qtyZero>
+      <button class="btn" type="button" (click)="add($event)">
+        Add to cart
       </button>
-    </div>
+    </ng-template>
+
   </div>
 </article>

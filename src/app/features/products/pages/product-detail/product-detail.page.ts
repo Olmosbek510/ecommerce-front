@@ -5,6 +5,7 @@ import { catchError, map, of, startWith, switchMap, tap } from 'rxjs';
 
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product.model';
+import {CartService} from '../../../cart/services/cart.service';
 
 type Vm =
   | { state: 'loading' }
@@ -22,6 +23,7 @@ type Vm =
 export class ProductDetailPage {
   private readonly route = inject(ActivatedRoute);
   private readonly productService = inject(ProductService);
+  protected readonly cart = inject(CartService);
 
   constructor() {
     console.log('✅ ProductDetailPage created');
@@ -53,5 +55,6 @@ export class ProductDetailPage {
 
   addToCart(product: Product) {
     console.log('Add to cart:', product.id);
+    this.cart.add(product.id).subscribe();
   }
 }
